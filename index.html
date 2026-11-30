@@ -91,35 +91,6 @@ h2.section { margin: 0 0 18px; padding-left: 14px; border-left: 5px solid var(--
 .game p { margin: 0; flex: 1; color: var(--muted); }
 .game .btn { text-align: center; }
 
-/* Playable Game Carousel */
-.arcade-bar {
-  display: flex; align-items: center; justify-content: space-between; gap: 12px;
-  margin-bottom: 14px; padding: 12px 16px; background: var(--card2);
-  border: 1px solid var(--border); border-radius: 14px;
-}
-.arcade-title { margin: 0; font-size: 1.35rem; font-weight: 800; color: var(--orange); text-align: center; }
-.arcade-arrow {
-  width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--orange);
-  background: var(--orange); color: #1a1000; font-size: 1.25rem; font-weight: 800;
-  cursor: pointer; flex: none; display: inline-flex; align-items: center; justify-content: center;
-  transition: transform .15s, box-shadow .15s;
-}
-.arcade-arrow:hover { transform: translateY(-2px); box-shadow: 0 0 18px var(--orange-glow); }
-.arcade-frame {
-  position: relative; width: 100%; max-width: 560px; aspect-ratio: 485 / 402;
-  margin: 0 auto 16px; border-radius: 14px; overflow: hidden;
-  border: 2px solid var(--orange); box-shadow: 0 0 24px var(--orange-glow);
-  background: #000;
-}
-.arcade-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-.arcade-footer { display: flex; flex-direction: column; align-items: center; gap: 12px; }
-.arcade-dots { display: flex; gap: 8px; }
-.arcade-dot {
-  width: 11px; height: 11px; border-radius: 999px; border: 1px solid var(--orange);
-  background: transparent; cursor: pointer; padding: 0; transition: background .2s, transform .2s;
-}
-.arcade-dot.active { background: var(--orange); transform: scale(1.25); }
-
 footer { text-align: center; color: var(--muted); padding: 26px; border-top: 1px solid var(--border); letter-spacing: .02em; }
 
 /* Mouse effect canvas: pointer-events none means it NEVER blocks clicks */
@@ -135,8 +106,8 @@ footer { text-align: center; color: var(--muted); padding: 26px; border-top: 1px
   <h1><span class="name">SuperScratcher13</span><span class="sep"> | </span>Official Website</h1>
   <p class="tagline">Scratch Coder &amp; Game Maker</p>
   <div class="buttons">
-    <a class="btn" href="https://mit.eduusers/-SuperScratcher13-/" target="_blank" rel="noopener noreferrer">Follow -SuperScratcher13- on Scratch</a>
-    <a class="btn outline" href="https://mit.eduusers/-SuperScratcher14-/" target="_blank" rel="noopener noreferrer">View Aesthetic Account: -SuperScratcher14-</a>
+    <a class="btn" href="https://scratch.mit.edu/users/-SuperScratcher13-/" target="_blank" rel="noopener noreferrer">Follow -SuperScratcher13- on Scratch</a>
+    <a class="btn outline" href="https://scratch.mit.edu/users/-SuperScratcher14-/" target="_blank" rel="noopener noreferrer">View Aesthetic Account: -SuperScratcher14-</a>
   </div>
   <div class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,2 15.1,8.6 22,9.3 16.8,14 18.4,21 12,17.3 5.6,21 7.2,14 2,9.3 8.9,8.6"/></svg>Featured on Scratch — October 29, 2026</div>
 </header>
@@ -199,23 +170,6 @@ footer { text-align: center; color: var(--muted); padding: 26px; border-top: 1px
 
     </div>
   </section>
-
-  <!-- STEP-BY-STEP COMMENTS: STEP 7 - PLAYABLE ARCADE. Use the arrows to switch between embedded games! -->
-  <section class="panel" id="arcade">
-    <h2 class="section">Play My Games</h2>
-    <div class="arcade-bar">
-      <button class="arcade-arrow" id="prevGame" type="button" aria-label="Previous game">←</button>
-      <h3 class="arcade-title" id="arcadeTitle">Gridword</h3>
-      <button class="arcade-arrow" id="nextGame" type="button" aria-label="Next game">→</button>
-    </div>
-    <div class="arcade-frame">
-      <iframe id="arcadeFrame" src="https://scratch.mit.edu/projects/1388867402/embed" allowtransparency="true" width="485" height="402" frameborder="0" scrolling="no" allowfullscreen title="Gridword on Scratch"></iframe>
-    </div>
-    <div class="arcade-footer">
-      <div class="arcade-dots" id="arcadeDots" role="tablist" aria-label="Choose a game"></div>
-      <a class="btn" id="arcadeLink" href="https://scratch.mit.edu/projects/1388867402/" target="_blank" rel="noopener noreferrer">Open Gridword on Scratch →</a>
-    </div>
-  </section>
 </main>
 
 <footer>&copy; -SuperScratcher13- 2026</footer>
@@ -223,44 +177,9 @@ footer { text-align: center; color: var(--muted); padding: 26px; border-top: 1px
 <canvas id="fx" aria-hidden="true"></canvas>
 
 <script>
-/* STEP-BY-STEP COMMENTS: STEP 8 - SCRIPTS. You can edit PLAYABLE_GAMES below to add more games to the player. */
+/* STEP-BY-STEP COMMENTS: STEP 7 - SCRIPTS. You do not need to edit anything below this line. */
 
-/* 1) Playable Game Carousel */
-var PLAYABLE_GAMES = [
-  { title: "Gridword", id: "1388867402" },
-  { title: "Squares", id: "1378589154" },
-  { title: "Boxed In!", id: "1366357023" }
-];
-var currentGame = 0;
-var arcadeTitle = document.getElementById("arcadeTitle");
-var arcadeFrame = document.getElementById("arcadeFrame");
-var arcadeLink = document.getElementById("arcadeLink");
-var arcadeDots = document.getElementById("arcadeDots");
-
-PLAYABLE_GAMES.forEach(function (g, idx) {
-  var dot = document.createElement("button");
-  dot.type = "button";
-  dot.className = "arcade-dot" + (idx === 0 ? " active" : "");
-  dot.setAttribute("aria-label", "Play " + g.title);
-  dot.addEventListener("click", function () { showGame(idx); });
-  arcadeDots.appendChild(dot);
-});
-
-function showGame(index) {
-  currentGame = (index + PLAYABLE_GAMES.length) % PLAYABLE_GAMES.length;
-  var game = PLAYABLE_GAMES[currentGame];
-  arcadeTitle.textContent = game.title;
-  arcadeFrame.src = "https://mit.eduprojects/" + game.id + "/embed";
-  arcadeFrame.title = game.title + " on Scratch";
-  arcadeLink.href = "https://mit.eduprojects/" + game.id + "/";
-  arcadeLink.textContent = "Open " + game.title + " on Scratch →";
-  Array.prototype.forEach.call(arcadeDots.children, function (d, i) {
-    d.classList.toggle("active", i === currentGame);
-  });
-}
-document.getElementById("prevGame").addEventListener("click", function () { showGame(currentGame - 1); });
-document.getElementById("nextGame").addEventListener("click", function () { showGame(currentGame + 1); });
-/* 2) Stats: shows numbers like 208K and counts up when the page loads */
+/* 1) Stats: shows numbers like 208K and counts up when the page loads */
 function shortNumber(n) {
   if (n >= 1000) { return (Math.round(n / 100) / 10).toString().replace(/\.0$/, "") + "K"; }
   return String(n);
@@ -276,8 +195,7 @@ document.querySelectorAll("[data-stat]").forEach(function (el) {
   }
   requestAnimationFrame(step);
 });
-
-/* 3) Dark / light toggle (dark is the default, and your choice is remembered) */
+/* 2) Dark / light toggle (dark is the default, and your choice is remembered) */
 var root = document.documentElement;
 var toggle = document.getElementById("themeToggle");
 function applyTheme(theme) {
@@ -291,7 +209,7 @@ toggle.addEventListener("click", function () {
   try { localStorage.setItem("theme", next); } catch (e) {}
 });
 
-/* 4) Smooth mouse effect: rotating orange circles, squares & triangles + click ring & shape burst */
+/* 3) Smooth mouse effect: rotating orange circles, squares & triangles + click ring & shape burst */
 var canvas = document.getElementById("fx");
 var ctx = canvas.getContext("2d");
 var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -370,7 +288,6 @@ window.addEventListener("pointerdown", function (e) {
     });
   }
 });
-
 function animate() {
   ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
   ctx.shadowColor = "#ff8c1a";
@@ -430,3 +347,5 @@ animate();
 
 </body>
 </html>
+
+

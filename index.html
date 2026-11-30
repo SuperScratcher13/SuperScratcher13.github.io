@@ -58,8 +58,9 @@ body {
 main { max-width: 940px; margin: 0 auto; padding: 36px 20px 60px; }
 
 /* Cards and headings */
-.panel { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 28px; }
-h2.section { margin: 0 0 14px; padding-left: 14px; border-left: 5px solid var(--orange); font-size: 1.5rem; letter-spacing: -0.01em; line-height: 1.2; }
+.panel { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 28px; margin-bottom: 28px; }
+.panel:last-child { margin-bottom: 0; }
+h2.section { margin: 0 0 18px; padding-left: 14px; border-left: 5px solid var(--orange); font-size: 1.5rem; letter-spacing: -0.01em; line-height: 1.2; }
 .panel p { margin: 0 0 20px; }
 
 .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; }
@@ -75,17 +76,16 @@ h2.section { margin: 0 0 14px; padding-left: 14px; border-left: 5px solid var(--
 .stat .num { display: block; font-size: 1.9rem; font-weight: 800; color: var(--orange); letter-spacing: -0.01em; }
 .stat .label { color: var(--muted); font-size: .95rem; }
 
-.games-title { margin-top: 44px; }
-.games { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px; }
+.games { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; }
 .game {
-  display: flex; flex-direction: column; gap: 12px; padding: 24px; background: var(--card);
-  border: 1px solid var(--orange-glow); border-radius: 16px; box-shadow: 0 0 14px -4px var(--orange-glow);
+  display: flex; flex-direction: column; gap: 12px; padding: 24px; background: var(--card2);
+  border: 1px solid var(--border); border-radius: 16px;
   transition: transform .15s, box-shadow .2s, border-color .2s;
 }
 .game:hover {
   transform: translateY(-2px);
   border-color: var(--orange);
-  box-shadow: 0 0 26px -4px var(--orange-glow);
+  box-shadow: 0 0 22px var(--orange-glow);
 }
 .game h3 { margin: 0; font-size: 1.35rem; letter-spacing: -0.01em; color: var(--orange); }
 .game p { margin: 0; flex: 1; color: var(--muted); }
@@ -146,27 +146,29 @@ footer { text-align: center; color: var(--muted); padding: 26px; border-top: 1px
   <!-- STEP-BY-STEP COMMENTS: STEP 6 - BEST GAMES. Each game is one block from <article> to </article>.
        To change a game, edit its name (<h3>), description (<p>) and project link (the number is the Scratch project ID).
        To add a game, copy one whole <article> ... </article> block, paste it right after the last one, and edit the copy. -->
-  <h2 class="section games-title">Best Games</h2>
-  <section class="games">
+  <section class="panel">
+    <h2 class="section">Best Games</h2>
+    <div class="games">
 
-    <article class="game">
-      <h3>Gridword</h3>
-      <p>Connect letters horizontally, vertically and diagonally to form words in this daily word puzzle game!</p>
-      <a class="btn" href="https://scratch.mit.edu/projects/1388867402/" target="_blank" rel="noopener noreferrer">View On Scratch →</a>
-    </article>
+      <article class="game">
+        <h3>Gridword</h3>
+        <p>Connect letters horizontally, vertically and diagonally to form words in this daily word puzzle game!</p>
+        <a class="btn" href="https://scratch.mit.edu/projects/1388867402/" target="_blank" rel="noopener noreferrer">View On Scratch →</a>
+      </article>
 
-    <article class="game">
-      <h3>Squares</h3>
-      <p>Move the player around and change the colour of the squares in this grid!</p>
-      <a class="btn" href="https://scratch.mit.edu/projects/1378589154/" target="_blank" rel="noopener noreferrer">View On Scratch →</a>
-    </article>
+      <article class="game">
+        <h3>Squares</h3>
+        <p>Move the player around and change the colour of the squares in this grid!</p>
+        <a class="btn" href="https://scratch.mit.edu/projects/1378589154/" target="_blank" rel="noopener noreferrer">View On Scratch →</a>
+      </article>
 
-    <article class="game">
-      <h3>Boxed In!</h3>
-      <p>Try to trap your opponent in this two-player game!</p>
-      <a class="btn" href="https://scratch.mit.edu/projects/1366357023/" target="_blank" rel="noopener noreferrer">View On Scratch →</a>
-    </article>
+      <article class="game">
+        <h3>Boxed In!</h3>
+        <p>Try to trap your opponent in this two-player game!</p>
+        <a class="btn" href="https://scratch.mit.edu/projects/1366357023/" target="_blank" rel="noopener noreferrer">View On Scratch →</a>
+      </article>
 
+    </div>
   </section>
 </main>
 

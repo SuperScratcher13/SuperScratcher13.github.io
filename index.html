@@ -203,7 +203,7 @@ var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 var mouse = { x: 0, y: 0, seen: false, moved: 0 };
 var head = { x: 0, y: 0 }, prev = { x: 0, y: 0 };
 var diamonds = [], rings = [];
-var FADE_TIME = 550; /* milliseconds a trail diamond takes to fade away */
+var FADE_TIME = 100; /* milliseconds a trail diamond takes to fade away */
 
 function resize() {
   var dpr = Math.min(window.devicePixelRatio || 1, 2);

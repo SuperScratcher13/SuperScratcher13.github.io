@@ -196,14 +196,14 @@ toggle.addEventListener("click", function () {
   try { localStorage.setItem("theme", next); } catch (e) {}
 });
 
-/* 3) Smooth mouse effect: a gliding diamond leaves a soft, fading path, and a circle expands on click */
+/* 3) Smooth mouse effect: rotating orange circles, squares & triangles + click ring & shape burst */
 var canvas = document.getElementById("fx");
 var ctx = canvas.getContext("2d");
 var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-var mouse = { x: 0, y: 0, seen: false, moved: 0 };
-var head = { x: 0, y: 0 }, prev = { x: 0, y: 0 };
-var diamonds = [], rings = [];
-var FADE_TIME = 100; /* milliseconds a trail diamond takes to fade away */
+var trailShapes = [];
+var burstShapes = [];
+var rings = [];
+var lastSpawn = 0;
 
 function resize() {
   var dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -214,21 +214,123 @@ function resize() {
 resize();
 window.addEventListener("resize", resize);
 
+// Helper to draw a circle (0), square (1), or triangle (2)
+function drawShape(type, x, y, size, angle) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(angle);
+  ctx.beginPath();
+  if (type === 0) {
+    ctx.arc(0, 0, size, 0, Math.PI * 2);
+  } else if (type === 1) {
+    ctx.rect(-size, -size, size * 2, size * 2);
+  } else {
+    ctx.moveTo(0, -size * 1.2);
+    ctx.lineTo(size * 1.1, size * 0.9);
+    ctx.lineTo(-size * 1.1, size * 0.9);
+    ctx.closePath();
+  }
+  ctx.fill();
+  ctx.restore();
+}
+
+// Spawn little shapes following the mouse
 window.addEventListener("pointermove", function (e) {
-  if (calm) { return; }
-  mouse.x = e.clientX; mouse.y = e.clientY; mouse.moved = performance.now();
-  if (!mouse.seen) { head.x = prev.x = mouse.x; head.y = prev.y = mouse.y; mouse.seen = true; }
-});
-window.addEventListener("pointerdown", function (e) {
-  if (calm) { return; }
-  rings.push({ x: e.clientX, y: e.clientY, t: performance.now() });
+  if (calm) return;
+  var now = performance.now();
+  if (now - lastSpawn > 28) { // controls spacing between shapes
+    lastSpawn = now;
+    trailShapes.push({
+      type: Math.floor(Math.random() * 3),
+      x: e.clientX + (Math.random() - 0.5) * 8,
+      y: e.clientY + (Math.random() - 0.5) * 8,
+      vx: (Math.random() - 0.5) * 0.6,
+      vy: (Math.random() - 0.5) * 0.6 - 0.3,
+      size: 4 + Math.random() * 3,
+      angle: Math.random() * Math.PI * 2,
+      spin: (Math.random() - 0.5) * 0.08,
+      life: 1
+    });
+  }
 });
 
-function drawDiamond(x, y, s) {
-  ctx.beginPath();
-  ctx.moveTo(x, y - s * 1.35); ctx.lineTo(x + s, y); ctx.lineTo(x, y + s * 1.35); ctx.lineTo(x - s, y);
-  ctx.closePath();
+// Expanding click ring + exploding burst of shapes on click
+window.addEventListener("pointerdown", function (e) {
+  if (calm) return;
+  rings.push({ x: e.clientX, y: e.clientY, life: 1 });
+
+  for (var i = 0; i < 24; i++) {
+    var angle = (Math.PI * 2 * i) / 24 + (Math.random() - 0.5) * 0.3;
+    var speed = 2 + Math.random() * 4.5;
+    burstShapes.push({
+      type: Math.floor(Math.random() * 3),
+      x: e.clientX,
+      y: e.clientY,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed,
+      size: 4 + Math.random() * 4,
+      angle: Math.random() * Math.PI * 2,
+      spin: (Math.random() - 0.5) * 0.15,
+      life: 1
+    });
+  }
+});
+
+function animate() {
+  ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+  ctx.shadowColor = "#ff8c1a";
+  ctx.shadowBlur = 10;
+
+  // 1. Update & draw mouse trail shapes
+  for (var i = trailShapes.length - 1; i >= 0; i--) {
+    var p = trailShapes[i];
+    p.x += p.vx;
+    p.y += p.vy;
+    p.angle += p.spin;
+    p.life -= 0.025;
+    if (p.life <= 0) {
+      trailShapes.splice(i, 1);
+    } else {
+      ctx.fillStyle = "rgba(255, 140, 26, " + (p.life * 0.85) + ")";
+      drawShape(p.type, p.x, p.y, p.size * p.life, p.angle);
+    }
+  }
+
+  // 2. Update & draw expanding click rings
+  for (var j = rings.length - 1; j >= 0; j--) {
+    var r = rings[j];
+    r.life -= 0.035;
+    if (r.life <= 0) {
+      rings.splice(j, 1);
+    } else {
+      ctx.beginPath();
+      ctx.arc(r.x, r.y, (1 - r.life) * 55 + 6, 0, Math.PI * 2);
+      ctx.strokeStyle = "rgba(255, 160, 40, " + r.life + ")";
+      ctx.lineWidth = 2.5 * r.life;
+      ctx.stroke();
+    }
+  }
+
+  // 3. Update & draw exploding click shapes
+  for (var k = burstShapes.length - 1; k >= 0; k--) {
+    var b = burstShapes[k];
+    b.x += b.vx;
+    b.y += b.vy;
+    b.vy += 0.09; // gentle gravity pull
+    b.angle += b.spin;
+    b.life -= 0.024;
+    if (b.life <= 0) {
+      burstShapes.splice(k, 1);
+    } else {
+      ctx.fillStyle = "rgba(255, 155, 35, " + b.life + ")";
+      drawShape(b.type, b.x, b.y, b.size * b.life, b.angle);
+    }
+  }
+
+  ctx.shadowBlur = 0;
+  requestAnimationFrame(animate);
 }
+animate();
 
 function frame(now) {
   ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);

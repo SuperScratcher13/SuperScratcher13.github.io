@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- STEP-BY-STEP COMMENTS: STEP 1 - The text between <title> tags is the name shown on the browser tab. -->
+<title>SuperScratcher13 | Official Website</title>
+
+<style>
+/* STEP-BY-STEP COMMENTS: STEP 2 - COLORS. Change a color once here and it updates everywhere.
+   "dark" is the default theme. The "light" block is used when the toggle button is pressed. */
+:root, [data-theme="dark"] {
+  --bg: #0f1624; --header: #162033; --card: #1e2839; --card2: #263247; --text: #f1f4f9; --muted: #98a3b8;
+  --border: #2c384d; --orange: #ff8c1a; --orange-glow: rgba(255,140,26,.4);
+}
+[data-theme="light"] {
+  --bg: #f6f2ec; --header: #ffffff; --card: #ffffff; --card2: #fbf5ec; --text: #1c2230; --muted: #5b6579;
+  --border: #e7dccd; --orange: #e8710a; --orange-glow: rgba(232,113,10,.28);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--text); line-height: 1.6;
+  font-family: "Avenir Next", "Segoe UI", "Helvetica Neue", Arial, system-ui, sans-serif;
+  transition: background .3s, color .3s;
+}
+:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+
+/* Header */
+.site-header {
+  position: relative; text-align: center; padding: 56px 20px 40px; background: var(--header);
+  border-bottom: 2px solid var(--orange); box-shadow: 0 6px 30px -12px var(--orange-glow);
+}
+.site-header h1 { margin: 0; font-size: clamp(1.9rem, 5.5vw, 3.3rem); font-weight: 800; letter-spacing: -0.025em; }
+.site-header h1 .name {
+  color: var(--orange);
+  background: linear-gradient(90deg, #ffb347, #ff7a00); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+.site-header h1 .sep { font-weight: 400; color: var(--muted); padding: 0 .15em; }
+.tagline { margin: 10px 0 24px; color: var(--muted); font-weight: 700; letter-spacing: .04em; font-size: 1.05rem; }
+.buttons { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.btn {
+  display: inline-block; padding: 12px 24px; border-radius: 12px; border: 1px solid var(--orange);
+  background: var(--orange); color: #1a1000; font: inherit; font-weight: 700; text-decoration: none;
+  cursor: pointer; transition: transform .15s, box-shadow .15s;
+}
+.btn:hover { transform: translateY(-2px); box-shadow: 0 0 22px var(--orange-glow); }
+.btn.outline { background: transparent; color: var(--orange); }
+.badge {
+  display: inline-flex; align-items: center; gap: 9px; margin-top: 24px; padding: 8px 20px; border-radius: 999px;
+  font-weight: 800; font-size: .95rem; background: var(--orange); color: #1a1000; box-shadow: 0 0 22px var(--orange-glow);
+}
+.badge svg { width: 18px; height: 18px; fill: #1a1000; flex: none; }
+#themeToggle { position: absolute; top: 16px; right: 16px; display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; font-size: .85rem; border-radius: 999px; background: var(--card); color: var(--text); border-color: var(--border); }
+.ico { width: 18px; height: 18px; fill: currentColor; flex: none; }
+[data-theme="dark"] .ico.moon { display: none; }
+[data-theme="light"] .ico.sun { display: none; }
+
+main { max-width: 940px; margin: 0 auto; padding: 36px 20px 60px; }
+
+/* Cards and headings */
+.panel { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 28px; }
+h2.section { margin: 0 0 14px; padding-left: 14px; border-left: 5px solid var(--orange); font-size: 1.5rem; letter-spacing: -0.01em; line-height: 1.2; }
+.panel p { margin: 0 0 20px; }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; }
+.stat { background: var(--card2); border: 1px solid var(--border); border-radius: 14px; padding: 18px 10px; text-align: center; }
+.stat .num { display: block; font-size: 1.9rem; font-weight: 800; color: var(--orange); letter-spacing: -0.01em; }
+.stat .label { color: var(--muted); font-size: .95rem; }
+
+.games-title { margin-top: 44px; }
+.games { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px; }
+.game {
+  display: flex; flex-direction: column; gap: 12px; padding: 24px; background: var(--card);
+  border: 1px solid var(--orange-glow); border-radius: 16px; box-shadow: 0 0 14px -4px var(--orange-glow); transition: box-shadow .2s, border-color .2s;
+}
+.game:hover { border-color: var(--orange); box-shadow: 0 0 26px -4px var(--orange-glow); }
+.game h3 { margin: 0; font-size: 1.35rem; letter-spacing: -0.01em; color: var(--orange); }
+.game p { margin: 0; flex: 1; color: var(--muted); }
+.game .btn { text-align: center; }
+
+footer { text-align: center; color: var(--muted); padding: 26px; border-top: 1px solid var(--border); letter-spacing: .02em; }
+
+/* Mouse effect canvas: pointer-events none means it NEVER blocks clicks */
+#fx { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9999; }
+</style>
+</head>
+
+<body>
+
+<!-- STEP-BY-STEP COMMENTS: STEP 3 - HEADER. Change the tagline text inside <p class="tagline">.
+     Keep the https://scratch.mit.edu/ start of every link so nothing breaks. -->
+<header class="site-header">
+  <button class="btn" id="themeToggle" type="button" aria-label="Switch between dark and light mode"><svg class="ico sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="ico moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span id="themeLabel">Light mode</span></button>
+  <h1><span class="name">SuperScratcher13</span><span class="sep"> | </span>Official Website</h1>
+  <p class="tagline">Scratch coder &amp; Game Maker</p>
+  <div class="buttons">
+    <a class="btn" href="https://scratch.mit.edu/users/-SuperScratcher13-/" target="_blank" rel="noopener noreferrer">Follow -SuperScratcher13- on Scratch</a>
+    <a class="btn outline" href="https://scratch.mit.edu/users/-SuperScratcher14-/" target="_blank" rel="noopener noreferrer">View Aesthetic Account: -SuperScratcher14-</a>
+  </div>
+  <div class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,2 15.1,8.6 22,9.3 16.8,14 18.4,21 12,17.3 5.6,21 7.2,14 2,9.3 8.9,8.6"/></svg>Featured on Scratch — October 29, 2026</div>
+</header>
+
+<main>
+
+  <!-- STEP-BY-STEP COMMENTS: STEP 4 - ABOUT ME. Edit the sentence inside the <p> tag below to change your bio. -->
+  <section class="panel">
+    <h2 class="section">About Me</h2>
+    <p>Hi! I’m <strong>-SuperScratcher13-</strong>. This is my official website.</p>
+
+    <!-- ============================================================
+         EDIT YOUR STATS HERE
+         STEP-BY-STEP COMMENTS: STEP 5 - STATS. Change ONLY the numbers after the colons below
+         (for example views: 208000 to views: 215000). Type plain numbers with no commas and no K.
+         The page shows them nicely, like 208K, by itself. Do not delete the commas at the line ends.
+         ============================================================ -->
+    <script>
+      var MY_STATS = {
+        views: 208000,
+        loves: 5200,
+        favourites: 4300,
+        followers: 570
+      };
+    </script>
+    <!-- END OF STATS SECTION -->
+
+    <div class="stats" aria-label="Scratch stats">
+      <div class="stat"><span class="num" data-stat="views">0</span><span class="label">Views</span></div>
+      <div class="stat"><span class="num" data-stat="loves">0</span><span class="label">Loves</span></div>
+      <div class="stat"><span class="num" data-stat="favourites">0</span><span class="label">Favourites</span></div>
+      <div class="stat"><span class="num" data-stat="followers">0</span><span class="label">Followers</span></div>
+    </div>
+  </section>
+
+  <!-- STEP-BY-STEP COMMENTS: STEP 6 - BEST GAMES. Each game is one block from <article> to </article>.
+       To change a game, edit its name (<h3>), description (<p>) and project link (the number is the Scratch project ID).
+       To add a game, copy one whole <article> ... </article> block, paste it right after the last one, and edit the copy. -->
+  <h2 class="section games-title">Best Games</h2>
+  <section class="games">
+
+    <article class="game">
+      <h3>Gridword</h3>
+      <p>Connect letters horizontally, vertically and diagonally to form words in this daily word puzzle game!</p>
+      <a class="btn" href="https://scratch.mit.edu/projects/1388867402/" target="_blank" rel="noopener noreferrer">View Game On Scratch →</a>
+    </article>
+
+    <article class="game">
+      <h3>Squares</h3>
+      <p>Move the player around and change the colour of the squares in this grid!</p>
+      <a class="btn" href="https://scratch.mit.edu/projects/1378589154/" target="_blank" rel="noopener noreferrer">View Game On Scratch →</a>
+    </article>
+
+    <article class="game">
+      <h3>Boxed In!</h3>
+      <p>Try to trap your opponent in this two-player game!</p>
+      <a class="btn" href="https://scratch.mit.edu/projects/1366357023/" target="_blank" rel="noopener noreferrer">View Game On Scratch →</a>
+    </article>
+
+  </section>
+</main>
+
+<footer>&copy; -SuperScratcher13- 2026</footer>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<script>
+/* STEP-BY-STEP COMMENTS: STEP 7 - SCRIPTS. You do not need to edit anything below this line. */
+
+/* 1) Stats: shows numbers like 208K and counts up when the page loads */
+function shortNumber(n) {
+  if (n >= 1000) { return (Math.round(n / 100) / 10).toString().replace(/\.0$/, "") + "K"; }
+  return String(n);
+}
+document.querySelectorAll("[data-stat]").forEach(function (el) {
+  var target = MY_STATS[el.getAttribute("data-stat")] || 0;
+  var start = null;
+  function step(t) {
+    if (start === null) { start = t; }
+    var p = Math.min((t - start) / 1200, 1);
+    el.textContent = shortNumber(Math.round(target * (1 - Math.pow(1 - p, 3))));
+    if (p < 1) { requestAnimationFrame(step); } else { el.textContent = shortNumber(target); }
+  }
+  requestAnimationFrame(step);
+});
+
+/* 2) Dark / light toggle (dark is the default, and your choice is remembered) */
+var root = document.documentElement;
+var toggle = document.getElementById("themeToggle");
+function applyTheme(theme) {
+  root.setAttribute("data-theme", theme);
+  document.getElementById("themeLabel").textContent = theme === "dark" ? "Light mode" : "Dark mode";
+}
+try { applyTheme(localStorage.getItem("theme") === "light" ? "light" : "dark"); } catch (e) { applyTheme("dark"); }
+toggle.addEventListener("click", function () {
+  var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  applyTheme(next);
+  try { localStorage.setItem("theme", next); } catch (e) {}
+});
+
+/* 3) Smooth mouse effect: a gliding diamond leaves a soft, fading path, and a circle expands on click */
+var canvas = document.getElementById("fx");
+var ctx = canvas.getContext("2d");
+var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var mouse = { x: 0, y: 0, seen: false, moved: 0 };
+var head = { x: 0, y: 0 }, prev = { x: 0, y: 0 };
+var diamonds = [], rings = [];
+var FADE_TIME = 550; /* milliseconds a trail diamond takes to fade away */
+
+function resize() {
+  var dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = window.innerWidth * dpr;
+  canvas.height = window.innerHeight * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+resize();
+window.addEventListener("resize", resize);
+
+window.addEventListener("pointermove", function (e) {
+  if (calm) { return; }
+  mouse.x = e.clientX; mouse.y = e.clientY; mouse.moved = performance.now();
+  if (!mouse.seen) { head.x = prev.x = mouse.x; head.y = prev.y = mouse.y; mouse.seen = true; }
+});
+window.addEventListener("pointerdown", function (e) {
+  if (calm) { return; }
+  rings.push({ x: e.clientX, y: e.clientY, t: performance.now() });
+});
+
+function drawDiamond(x, y, s) {
+  ctx.beginPath();
+  ctx.moveTo(x, y - s * 1.35); ctx.lineTo(x + s, y); ctx.lineTo(x, y + s * 1.35); ctx.lineTo(x - s, y);
+  ctx.closePath();
+}
+
+function frame(now) {
+  ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+  if (mouse.seen) {
+    /* The head glides toward the cursor instead of jumping, which keeps everything smooth */
+    head.x += (mouse.x - head.x) * 0.2;
+    head.y += (mouse.y - head.y) * 0.2;
+
+    /* Fill the path with evenly spaced diamonds so there are never gaps, even when you move fast */
+    var dx = head.x - prev.x, dy = head.y - prev.y, dist = Math.hypot(dx, dy), gap = 6;
+    if (dist >= gap) {
+      var steps = Math.floor(dist / gap);
+      for (var i = 1; i <= steps; i++) {
+        prev = { x: prev.x + dx / dist * gap, y: prev.y + dy / dist * gap };
+        diamonds.push({ x: prev.x, y: prev.y, t: now });
+      }
+    }
+  }
+
+  ctx.shadowColor = "rgba(255,140,26,0.7)"; ctx.shadowBlur = 10;
+  for (var j = diamonds.length - 1; j >= 0; j--) {
+    var d = diamonds[j], p = (now - d.t) / FADE_TIME;
+    if (p >= 1) { diamonds.splice(j, 1); continue; }
+    var e = 1 - p;                      /* 1 = fresh, 0 = gone */
+    ctx.fillStyle = "rgba(255,140,26," + (0.75 * e * e) + ")";
+    drawDiamond(d.x, d.y, 1.5 + 4.5 * e);
+    ctx.fill();
+  }
+
+  /* The bright head diamond fades away when the mouse stops */
+  if (mouse.seen) {
+    var awake = Math.max(0, 1 - (now - mouse.moved) / 700);
+    if (awake > 0) {
+      ctx.fillStyle = "rgba(255,170,60," + awake + ")";
+      drawDiamond(head.x, head.y, 6);
+      ctx.fill();
+    }
+  }
+
+  ctx.shadowBlur = 0;
+  for (var k = rings.length - 1; k >= 0; k--) {
+    var g = rings[k], q = (now - g.t) / 650;
+    if (q >= 1) { rings.splice(k, 1); continue; }
+    var ease = 1 - Math.pow(1 - q, 3);  /* quick start, gentle finish */
+    ctx.strokeStyle = "rgba(255,140,26," + (0.8 * (1 - q)) + ")";
+    ctx.lineWidth = 0.8 + 1.8 * (1 - q);
+    ctx.beginPath(); ctx.arc(g.x, g.y, 4 + 46 * ease, 0, Math.PI * 2); ctx.stroke();
+  }
+
+  if (diamonds.length > 200) { diamonds.splice(0, diamonds.length - 200); }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+
+</body>
+</html>
